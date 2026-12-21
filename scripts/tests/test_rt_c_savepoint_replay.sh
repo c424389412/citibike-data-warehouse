@@ -44,8 +44,10 @@ for _ in range(60):
 else: raise SystemExit('Old job not FINISHED')
 PY
     echo "[STEP] Restore $kind from $path"
-    local args=(-py "/app/realtime/jobs/rt_${kind}.py")
-    if [[ "$kind" == clean ]]; then args+=(-pyfs /app/realtime/jobs/rt_logic.py); fi
+    local layer=dws
+    if [[ "$kind" == clean ]]; then layer=dwd; fi
+    local args=(-py "/app/realtime/$layer/rt_${kind}.py")
+    if [[ "$kind" == clean ]]; then args+=(-pyfs /app/realtime/common/rt_logic.py); fi
     "${rt_flink[@]}" run "${rt_submit_args[@]}" -s "$path" "${args[@]}" 2>&1 | tee "$RUN/$kind.restore.log"
     new=$(python3 - "$RUN/$kind.restore.log" <<'PY'
 import re,sys

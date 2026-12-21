@@ -1,1 +1,0 @@
-realtime/run_rt_c_fusion_fix.sh

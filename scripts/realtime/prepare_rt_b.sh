@@ -61,7 +61,7 @@ from pathlib import Path
 p=Path('realtime/secrets/mysql.json'); p.write_text(json.dumps(dict(username='rt_writer',password=secrets.token_hex(24)))+'\n'); p.chmod(0o600)
 PY
 fi
-sudo mysql < realtime/sql/rt_tables.sql
+sudo mysql < realtime/ads/sql/rt_tables.sql
 python3 - <<'PY' | sudo mysql
 import json,re
 s=json.load(open('realtime/secrets/mysql.json')); p=s['password']; assert s['username']=='rt_writer' and re.fullmatch('[0-9a-f]{48}',p)

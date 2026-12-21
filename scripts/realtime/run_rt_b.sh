@@ -10,8 +10,8 @@ sudo -v
 curl -fsS "$RT_API"/jobs/overview | python3 -c 'import json,sys; assert all(j["state"] in ("FINISHED","FAILED","CANCELED") for j in json.load(sys.stdin)["jobs"]), "Active job exists"'
 # Preserve evidence even if second job fails. No automatic retry from earliest.
 touch logs/rt_b_submitted
-"${rt_flink[@]}" run "${rt_submit_args[@]}" -py /app/realtime/jobs/rt_clean.py -pyfs /app/realtime/jobs/rt_logic.py 2>&1 | tee logs/rt_b_clean_submit.log
-"${rt_flink[@]}" run "${rt_submit_args[@]}" -py /app/realtime/jobs/rt_aggregate.py 2>&1 | tee logs/rt_b_aggregate_submit.log
+"${rt_flink[@]}" run "${rt_submit_args[@]}" -py /app/realtime/dwd/rt_clean.py -pyfs /app/realtime/common/rt_logic.py 2>&1 | tee logs/rt_b_clean_submit.log
+"${rt_flink[@]}" run "${rt_submit_args[@]}" -py /app/realtime/dws/rt_aggregate.py 2>&1 | tee logs/rt_b_aggregate_submit.log
 for i in $(seq 1 40); do
   if curl -fsS "$RT_API"/overview | python3 -c 'import json,sys; assert json.load(sys.stdin)["jobs-running"]>=2' 2>/dev/null; then echo '[SUCCESS] Both RT-B jobs running'; exit 0; fi
   sleep 3
