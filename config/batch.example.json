@@ -1,0 +1,12 @@
+{
+  "mode": "ingest",
+  "batch": "b202503",
+  "attempt": "a1",
+  "month": "202503",
+  "start": "2025-01-02",
+  "end": "2025-03-30",
+  "train_end": "2025-03-15",
+  "valid_end": "2025-03-22",
+  "target_hour": "2025-03-30 08:00:00",
+  "publish_history": false
+}

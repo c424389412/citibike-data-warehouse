@@ -1,0 +1,93 @@
+name: bike-spark
+
+services:
+  spark-master:
+    image: bike-spark:3.5.8
+    container_name: spark-master
+    hostname: spark-master
+
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.master.Master
+      - --host
+      - spark-master
+      - --port
+      - "7077"
+      - --webui-port
+      - "8080"
+
+    cpus: 0.5
+    mem_limit: 1g
+
+    environment:
+      SPARK_DAEMON_MEMORY: 512m
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    networks:
+      - bike-dw-net
+      - hive-test-net
+
+  spark-worker01:
+    image: bike-spark:3.5.8
+    container_name: spark-worker01
+    hostname: spark-worker01
+
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.worker.Worker
+      - spark://spark-master:7077
+
+    cpus: 1.5
+    mem_limit: 3g
+
+    environment:
+      SPARK_DAEMON_MEMORY: 512m
+      SPARK_WORKER_CORES: "1"
+      SPARK_WORKER_MEMORY: 2g
+      SPARK_WORKER_DIR: /data/spark/work
+      SPARK_LOCAL_DIRS: /data/spark/local
+
+    depends_on:
+      - spark-master
+
+    networks:
+      - bike-dw-net
+      - hive-test-net
+
+  spark-worker02:
+    image: bike-spark:3.5.8
+    container_name: spark-worker02
+    hostname: spark-worker02
+
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.worker.Worker
+      - spark://spark-master:7077
+
+    cpus: 1.5
+    mem_limit: 3g
+
+    environment:
+      SPARK_DAEMON_MEMORY: 512m
+      SPARK_WORKER_CORES: "1"
+      SPARK_WORKER_MEMORY: 2g
+      SPARK_WORKER_DIR: /data/spark/work
+      SPARK_LOCAL_DIRS: /data/spark/local
+
+    depends_on:
+      - spark-master
+
+    networks:
+      - bike-dw-net
+      - hive-test-net
+
+networks:
+  bike-dw-net:
+    external: true
+    name: bike-dw_bike-dw-net
+
+  hive-test-net:
+    external: true
+    name: hive-test-net

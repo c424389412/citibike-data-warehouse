@@ -1,0 +1,102 @@
+name: bike-rt
+services:
+  kafka:
+    image: bike-kafka:3.9.2
+    hostname: kafka
+    mem_limit: 1536m
+    cpus: 1.0
+    volumes:
+    - kafka_data:/var/lib/kafka/data
+    networks:
+    - rt
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092
+        >/dev/null 2>&1
+      interval: 20s
+      timeout: 15s
+      retries: 10
+      start_period: 30s
+    logging: &id001
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    build:
+      context: .
+      dockerfile: Dockerfile.kafka
+  jobmanager:
+    image: bike-flink:1.20.3
+    build:
+      context: .
+      dockerfile: Dockerfile
+    hostname: jobmanager
+    command:
+    - /opt/flink/bin/jobmanager.sh
+    - start-foreground
+    mem_limit: 1536m
+    cpus: 0.75
+    ports:
+    - 127.0.0.1:8081:8081
+    volumes:
+    - ../../realtime:/app/realtime:ro
+    - ./config.yaml:/opt/flink/conf/config.yaml:ro
+    networks:
+    - rt
+    - hdfs
+    - hive
+    logging: *id001
+    environment:
+      FLINK_CONF_DIR: /opt/flink/conf
+  taskmanager:
+    image: bike-flink:1.20.3
+    hostname: taskmanager
+    command:
+    - /opt/flink/bin/taskmanager.sh
+    - start-foreground
+    depends_on:
+    - jobmanager
+    mem_limit: 3g
+    cpus: 1.5
+    volumes:
+    - ../../realtime:/app/realtime:ro
+    - ./config.yaml:/opt/flink/conf/config.yaml:ro
+    networks:
+    - rt
+    - hdfs
+    - hive
+    logging: *id001
+    environment:
+      FLINK_CONF_DIR: /opt/flink/conf
+  producer:
+    image: bike-flink:1.20.3
+    profiles:
+    - capture
+    entrypoint:
+    - /opt/pyflink/bin/python
+    - -u
+    - /app/realtime/producer/capture.py
+    command:
+    - --rounds
+    - '1'
+    depends_on:
+      kafka:
+        condition: service_healthy
+    mem_limit: 512m
+    cpus: 0.5
+    volumes:
+    - ../../realtime:/app/realtime:ro
+    networks:
+    - rt
+    logging: *id001
+networks:
+  rt: {}
+  hdfs:
+    external: true
+    name: bike-dw_bike-dw-net
+  hive:
+    external: true
+    name: hive-test-net
+volumes:
+  kafka_data: {}

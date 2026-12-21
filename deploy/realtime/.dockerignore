@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!Dockerfile.kafka
+!server.properties
+!kafka-start.sh
+!config.yaml
+!packages/
+!packages/*.tgz
+!packages/*.jar

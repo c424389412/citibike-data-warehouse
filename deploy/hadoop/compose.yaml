@@ -1,0 +1,84 @@
+
+name: bike-dw
+
+services:
+
+  hadoop01:
+
+    image: bike-hadoop:3.3.6
+    container_name: hadoop01
+    hostname: hadoop01
+
+    command: ["namenode"]
+
+    cpus: 1.0
+    mem_limit: 2560m
+
+    ports:
+      - "127.0.0.1:9870:9870"
+
+    volumes:
+      - namenode_data:/data/hdfs/namenode
+      - checkpoint_data:/data/hdfs/checkpoint
+
+    networks:
+      - bike-dw-net
+
+
+  hadoop02:
+
+    image: bike-hadoop:3.3.6
+    container_name: hadoop02
+    hostname: hadoop02
+
+    command: ["datanode"]
+
+    cpus: 1.0
+    mem_limit: 1536m
+
+    depends_on:
+      - hadoop01
+
+    volumes:
+      - datanode02_data:/data/hdfs/datanode
+
+    networks:
+      - bike-dw-net
+
+
+  hadoop03:
+
+    image: bike-hadoop:3.3.6
+    container_name: hadoop03
+    hostname: hadoop03
+
+    command: ["datanode"]
+
+    cpus: 1.0
+    mem_limit: 1536m
+
+    depends_on:
+      - hadoop01
+
+    volumes:
+      - datanode03_data:/data/hdfs/datanode
+
+    networks:
+      - bike-dw-net
+
+
+networks:
+
+  bike-dw-net:
+    driver: bridge
+
+
+volumes:
+
+  namenode_data:
+
+  checkpoint_data:
+
+  datanode02_data:
+
+  datanode03_data:

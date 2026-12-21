@@ -1,0 +1,1 @@
+../ads/sql/rt_fusion_bridge.sql

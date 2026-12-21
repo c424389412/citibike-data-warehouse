@@ -1,0 +1,46 @@
+
+/realtime/secrets/
+/deploy/realtime/rt-b-libs/
+/.rebuild_state/
+/config/rebuild.local.json
+/config/batch.local.json
+# Credentials and local configuration
+**/secrets/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cnf
+*.local.json
+# External dependencies
+/deploy/spark/hive-client-libs/
+*.jar
+# Runtime artifacts
+/logs/
+/.inc_state/
+/data/
+/output/
+/models/
+/checkpoints/
+/savepoints/
+# Backups
+/.refactor_backups/
+/refactor_backups/
+/.rt-a-backup.*/
+*.bak
+*.bak.*
+*.tmp
+# Generated files
+*.csv
+*.parquet
+*.jsonl
+*.zip
+*.tar.gz
+*.log
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.vscode/
+.idea/

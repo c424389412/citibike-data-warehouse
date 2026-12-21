@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Limited compatibility adapter for the existing project scripts, used only by Airflow.
+set -euo pipefail
+case "${1:-}" in
+ -v) exec /usr/bin/sudo -n -k /usr/bin/docker version --format '{{.Server.Version}}' ;;
+ docker) shift; exec /usr/bin/sudo -n -k /usr/bin/docker "$@" ;;
+ mysql) shift; exec /usr/bin/mysql --defaults-extra-file="${BIKE_AIRFLOW_HOME:?}/mysql.cnf" "$@" ;;
+ *) echo '[ERROR] Airflow adapter permits docker and restricted MySQL only' >&2; exit 77 ;;
+esac

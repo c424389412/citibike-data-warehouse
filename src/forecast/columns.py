@@ -1,0 +1,19 @@
+FEATURE_COLUMNS = [
+    "hour_of_day",
+    "day_of_week",
+    "is_weekend",
+    "hour_sin",
+    "hour_cos",
+    "departures_lag_1h",
+    "departures_lag_24h",
+    "departures_lag_168h",
+    "arrivals_lag_1h",
+    "arrivals_lag_24h",
+    "departures_avg_3h",
+    "departures_avg_24h",
+    "departures_avg_168h",
+    "departures_std_24h",
+    "observed_rate_24h",
+    "repair_count_24h",
+    "anomaly_count_24h"
+]

@@ -1,0 +1,14 @@
+{
+  "rebuild_id": "r202503a1",
+  "archives": {
+    "202501": "/data/raw/citibike/202501-citibike-tripdata.zip",
+    "202502": "/data/raw/citibike/202502-citibike-tripdata.zip",
+    "202503": "/data/raw/citibike/202503-citibike-tripdata.zip"
+  },
+  "batch": "b202503_r1",
+  "start": "2025-01-02",
+  "end": "2025-03-30",
+  "train_end": "2025-03-15",
+  "valid_end": "2025-03-22",
+  "target_hour": "2025-03-30 08:00:00"
+}

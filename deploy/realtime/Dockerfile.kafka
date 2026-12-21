@@ -1,0 +1,10 @@
+FROM ubuntu:22.04
+RUN apt-get update && apt-get install -y --no-install-recommends openjdk-17-jre-headless ca-certificates && rm -rf /var/lib/apt/lists/*
+ADD packages/kafka_2.13-3.9.2.tgz /opt/
+RUN ln -s /opt/kafka_2.13-3.9.2 /opt/kafka && mkdir -p /var/lib/kafka/data && useradd -u 1000 -m kafka && chown -R kafka:kafka /var/lib/kafka /opt/kafka_2.13-3.9.2
+COPY server.properties /opt/kafka/config/bike.properties
+COPY kafka-start.sh /usr/local/bin/kafka-start
+RUN chmod 755 /usr/local/bin/kafka-start
+ENV KAFKA_HEAP_OPTS="-Xms512m -Xmx512m"
+USER kafka
+ENTRYPOINT ["/usr/local/bin/kafka-start"]
